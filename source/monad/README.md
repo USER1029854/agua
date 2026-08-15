@@ -1,0 +1,1 @@
+The Monad peer at 0x2abc42250154752273a4560e875c858623f83ecc is byte-identical verified source to source/ethereum/OpportunityOVault.sol (same 297811-char standard-json, compiler v0.8.24, IS_SOURCE_CHAIN=false).
