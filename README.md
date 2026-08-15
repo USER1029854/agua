@@ -19,6 +19,7 @@ audit that follows cannot be blindsided by a contract it never opened.
 | **`report/02_LIVE_STATE_REALITY.md`** | Chain-truth: real reserves vs. claimed assets, role/peer/ownership history, the `adminWithdraw` sweep trace, and where the money went next. |
 | **`report/03_UNRESOLVED_GAPS.md`** | Explicit blind-spot list — every reference not fully followed, every authority not pinned down, with what each gap might be hiding. |
 | **`report/04_SIBLINGS_CONTEXT.md`** | Related-protocol contracts (RollingBond, PSM, AssetAdapters, …) sharing the same admin keys/treasury. **Not** live edges of the target; leads for scope decisions. |
+| **`report/05_ADVERSARIAL_AUDIT.md`** | The adversarial audit that followed the map: system model, invariants, and the hunt for unprivileged value extraction / authority seizure. **Result: 0 findings clear the disproportionality gate**, with a full coverage map of what was dismissed and why. |
 | `data/registry.csv` | Flat address registry (chain, address, name, role, proxy-impl, status). |
 | `data/graph.json` | Machine-readable nodes + directed edges. |
 | `data/state.json` | Full consolidated live-state snapshot (single source of truth for every number in the reports). |
