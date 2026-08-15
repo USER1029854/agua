@@ -1,0 +1,75 @@
+{
+ "nodes": [
+  "0xa98b4a70e17e55045cde4972b95bc2e8cec22a0f",
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "0x1a44076050125825900e736c501f859c50fe728c",
+  "0xbb2ea70c9e858123480642cf96acbcce1372dce1",
+  "0xc02ab410f0734efa3f14628780e6e695156024c2",
+  "0x173272739bd7aa6e4e214714048a9fe699453059",
+  "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+  "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+  "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+  "0xc9ca319f6da263910fd9b037ec3d817a814ef3d8",
+  "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69",
+  "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+  "0x95326f35e6fdc87956c1d0445e03f6ec5811cfe7",
+  "0x2abc42250154752273a4560e875c858623f83ecc",
+  "0x754704bc059f8c67012fed69bc8a327a5aafb603",
+  "0x6f475642a6e85809b1c36fa62763669b1b48dd5b",
+  "0xe1844c5d63a9543023008d332bd3d2e6f1fe1043",
+  "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7",
+  "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4"
+ ],
+ "edges": [
+  {
+   "from": "0xa98b...a0f (Agua/Eth)",
+   "to": "USDC 0xa0b8...eb48",
+   "rel": "holds/transfers underlying (safeTransfer/From)"
+  },
+  {
+   "from": "0xa98b...a0f",
+   "to": "EndpointV2 0x1a44...728c",
+   "rel": "OApp endpoint (send/receive)"
+  },
+  {
+   "from": "EndpointV2",
+   "to": "SendUln302 / ReceiveUln302",
+   "rel": "message libraries (explicitly set)"
+  },
+  {
+   "from": "ReceiveUln302",
+   "to": "4 required DVNs",
+   "rel": "inbound attestation (governs Monad->Eth mint)"
+  },
+  {
+   "from": "0xa98b...a0f",
+   "to": "Monad peer 0x2abc...",
+   "rel": "OFT peer[30390] (bi-directional mint/burn)"
+  },
+  {
+   "from": "Monad peer 0x2abc...",
+   "to": "0xa98b...a0f",
+   "rel": "peer[30101] backlink"
+  },
+  {
+   "from": "owner/delegate 0xf23d...",
+   "to": "0xa98b...a0f",
+   "rel": "UPSTREAM: setPeer/setDelegate/LZ-config + DEFAULT_ADMIN (grant roles)"
+  },
+  {
+   "from": "ADMIN_ROLE 0x086e...",
+   "to": "0xa98b...a0f",
+   "rel": "UPSTREAM: adminWithdraw drain + setRate/Cap/Lockup/Fee"
+  },
+  {
+   "from": "0xa98b...a0f",
+   "to": "admin EOA 0x086e...",
+   "rel": "REALITY: $14.77M USDC swept out via adminWithdraw"
+  },
+  {
+   "from": "admin EOA 0x086e...",
+   "to": "Enso/Morpho/Maple/CCTP/CoW/Paraswap + 0x2d4d EOA",
+   "rel": "REALITY: backing deployed/forwarded"
+  }
+ ]
+}

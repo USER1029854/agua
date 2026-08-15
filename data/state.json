@@ -1,0 +1,393 @@
+{
+ "meta": {
+  "target_name": "Agua Global Carry Vault (OpportunityOVault)",
+  "target_symbol": "aguaUSDCgc",
+  "as_of_date": "2026-08-15",
+  "data_source": "Etherscan V2 API (getsourcecode / eth_call / getLogs / getcontractcreation)",
+  "chains": {
+   "ethereum": 1,
+   "monad": 143
+  },
+  "layerzero_eids": {
+   "ethereum": 30101,
+   "monad": 30390
+  }
+ },
+ "ethereum": {
+  "target": {
+   "address": "0xa98b4a70e17e55045cde4972b95bc2e8cec22a0f",
+   "contract": "OpportunityOVault",
+   "compiler": "v0.8.24+commit.e11b9ed9",
+   "optimizer_runs": 1,
+   "viaIR": true,
+   "evm": "cancun",
+   "proxy": false,
+   "verified": true,
+   "base": "LayerZero V2 OFT + IERC4626 + AccessControl + ReentrancyGuard",
+   "deploy_tx": "0x4ea8263bd03d59a1f6bae4d7e941b2bfdf7979cdbbe458d48e916addcfdd3585",
+   "deploy_block": 25324362,
+   "deploy_ts": 1781544083,
+   "deployer": "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69",
+   "IS_SOURCE_CHAIN": true
+  },
+  "live_state": {
+   "name": "Agua Global Carry Vault",
+   "symbol": "aguaUSDCgc",
+   "decimals": 18,
+   "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "asset_name": "USDC (Circle FiatTokenProxy -> FiatTokenV2_2)",
+   "asset_decimals": 6,
+   "totalSupply_shares": "12663251305702483706711899",
+   "totalAssets_claim_usdc_6dp": 12866303256502,
+   "REAL_usdc_reserves_6dp": 9662004,
+   "reserve_vs_claim_note": "Real USDC held = $9.66 vs totalAssets() claim = $12,866,303.26",
+   "cap_usdc_6dp": 15000000000000,
+   "currentRate_ray_per_sec": "3022265993024580000",
+   "approx_apy_pct": 10.0,
+   "lockupPeriod_sec": 432000,
+   "earlyRedemptionFee_bps": 500,
+   "cumulativeRateFactor_ray": "1015382322428877766060780407",
+   "lastUpdateTimestamp": 1786592207,
+   "eth_balance_wei": "4988550490796610",
+   "peerEndpoints_statesync_array": [],
+   "state_sync_broadcasts_active": false
+  },
+  "downstream": {
+   "USDC": {
+    "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "type": "proxy",
+    "impl": "0x43506849d7c04f9138d1a2050bbf3a0c054402dd",
+    "impl_name": "FiatTokenV2_2",
+    "status": "canonical Circle USDC (known-good)"
+   },
+   "LZ_EndpointV2": {
+    "address": "0x1a44076050125825900e736c501f859c50fe728c",
+    "eid": 30101,
+    "status": "canonical LayerZero V2"
+   },
+   "LZ_SendLib": {
+    "address": "0xbb2ea70c9e858123480642cf96acbcce1372dce1",
+    "name": "SendUln302",
+    "isDefault": false,
+    "status": "canonical"
+   },
+   "LZ_ReceiveLib": {
+    "address": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+    "name": "ReceiveUln302",
+    "isDefault": false,
+    "status": "canonical"
+   },
+   "LZ_Executor": {
+    "address": "0x173272739bd7aa6e4e214714048a9fe699453059",
+    "maxMessageSize": 10000,
+    "status": "canonical"
+   },
+   "LZ_DVNs_required_recv": [
+    "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+    "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+    "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+    "0xc9ca319f6da263910fd9b037ec3d817a814ef3d8"
+   ],
+   "LZ_recv_config": {
+    "confirmations": 4,
+    "requiredDVNCount": 4,
+    "optionalDVNCount": 0
+   },
+   "LZ_send_config": {
+    "confirmations": 15,
+    "requiredDVNCount": 4,
+    "optionalDVNCount": 0
+   },
+   "LZ_DVN_note": "All 4 required DVNs are verified 'DVN' contracts; 0x589ded... is LayerZero Labs' canonical Ethereum DVN. 4-of-4 required, 0 optional = strong.",
+   "monad_peer": {
+    "eid": 30390,
+    "address": "0x2abc42250154752273a4560e875c858623f83ecc",
+    "resolved_on_chain": 143,
+    "note": "OpportunityOVault on Monad, byte-identical source"
+   }
+  },
+  "upstream_authorities": {
+   "owner_delegate_deployer": {
+    "address": "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69",
+    "type": "EOA",
+    "roles": [
+     "Ownable.owner",
+     "LayerZero delegate",
+     "DEFAULT_ADMIN_ROLE",
+     "contract deployer"
+    ],
+    "powers": [
+     "setPeer / change cross-chain peer",
+     "setDelegate",
+     "setEnforcedOptions",
+     "reconfigure LZ send/receive libraries + DVN set via endpoint (can weaken inbound-mint security)",
+     "DEFAULT_ADMIN_ROLE: grant/revoke ADMIN_ROLE to any address (incl. itself)"
+    ],
+    "mitigation": "NONE \u2014 plain EOA, no multisig, no timelock"
+   },
+   "ADMIN_ROLE": {
+    "address": "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+    "type": "EOA",
+    "hasRole_confirmed": true,
+    "powers": [
+     "adminWithdraw(token,amount,receiver) \u2014 UNRESTRICTED drain of all tokens/ETH incl. user deposits (no cap, no timelock)",
+     "setRate / setCap / setLockupPeriod / setEarlyRedemptionFee",
+     "addPeerEndpoint / removePeerEndpoint"
+    ],
+    "mitigation": "NONE \u2014 plain EOA"
+   },
+   "cross_chain_mint_authority": {
+    "path": "Monad peer 0x2abc... -> LayerZero (4 DVNs) -> Ethereum vault._lzReceive -> _mint shares -> redeemable for USDC",
+    "gating": "peers[30390] (owner-controlled) + 4-of-4 required DVN attestation (delegate-controlled)"
+   }
+  },
+  "role_history": [
+   {
+    "block": 25324362,
+    "event": "RoleGranted",
+    "role": "DEFAULT_ADMIN_ROLE",
+    "account": "0xf23d...dc69"
+   },
+   {
+    "block": 25324362,
+    "event": "RoleGranted",
+    "role": "ADMIN_ROLE",
+    "account": "0x086e...e327"
+   },
+   {
+    "block": 25324362,
+    "event": "RoleGranted+Revoked",
+    "role": "ADMIN_ROLE",
+    "account": "0xf23d...dc69"
+   },
+   {
+    "block": 25324382,
+    "event": "RoleGranted",
+    "role": "ADMIN_ROLE",
+    "account": "0xf23d...dc69"
+   },
+   {
+    "block": 25324383,
+    "event": "RoleRevoked",
+    "role": "ADMIN_ROLE",
+    "account": "0xf23d...dc69"
+   }
+  ],
+  "current_role_holders": {
+   "DEFAULT_ADMIN_ROLE": [
+    "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69"
+   ],
+   "ADMIN_ROLE": [
+    "0x086eb9c2b14dd657ae77d07df9115a2f946ce327"
+   ]
+  },
+  "peer_history": [
+   {
+    "block": 25324382,
+    "eid": 30390,
+    "peer": "0x95326f35e6fdc87956c1d0445e03f6ec5811cfe7",
+    "note": "transient \u2014 Ethereum 'Rebalance' contract addr; replaced 6 blocks later"
+   },
+   {
+    "block": 25324388,
+    "eid": 30390,
+    "peer": "0x2abc42250154752273a4560e875c858623f83ecc",
+    "note": "CURRENT \u2014 Monad OpportunityOVault"
+   }
+  ],
+  "adminWithdraw_trace": {
+   "count": 32,
+   "all_to": "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+   "cumulative_usdc": 14773778.408031,
+   "note": "Entire vault USDC swept to ADMIN_ROLE EOA over 32 calls; other 2 USDC out-transfers ($1.53,$0.95) are user redemptions."
+  }
+ },
+ "monad": {
+  "peer": {
+   "address": "0x2abc42250154752273a4560e875c858623f83ecc",
+   "contract": "OpportunityOVault",
+   "IS_SOURCE_CHAIN": false,
+   "owner": "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69",
+   "delegate": "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69",
+   "endpoint": "0x6f475642a6e85809b1c36fa62763669b1b48dd5b",
+   "endpoint_eid": 30390,
+   "peers_30101_backlink": "0xa98b4a70e17e55045cde4972b95bc2e8cec22a0f"
+  },
+  "live_state": {
+   "asset": "0x754704bc059f8c67012fed69bc8a327a5aafb603",
+   "asset_type": "FiatTokenProxy (name/symbol USDC, 6dp)",
+   "asset_impl": "0xbd520ea8cbb4f81b62aff3c3ffe7affd69800b6d",
+   "totalSupply_shares": "1923175597803082809892869",
+   "totalAssets_claim_usdc_6dp": 1954014483007,
+   "REAL_usdc_reserves_6dp": 9981096,
+   "reserve_vs_claim_note": "Real USDC held = $9.98 vs totalAssets() claim = $1,954,014.48",
+   "cap_usdc_6dp": 15000000000000,
+   "currentRate_ray_per_sec": "3022265993024580000",
+   "cumulativeRateFactor_ray": "1015252172281648973516141253"
+  },
+  "role_holders": {
+   "DEFAULT_ADMIN_ROLE": [
+    "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69"
+   ],
+   "ADMIN_ROLE": [
+    "0x086eb9c2b14dd657ae77d07df9115a2f946ce327"
+   ]
+  },
+  "adminWithdraw_trace": {
+   "count": 1,
+   "to": "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+   "usdc": 100.0
+  },
+  "downstream": {
+   "LZ_ReceiveLib": {
+    "address": "0xe1844c5d63a9543023008d332bd3d2e6f1fe1043",
+    "name": "ReceiveUln302",
+    "isDefault": false
+   },
+   "LZ_SendLib": {
+    "address": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7",
+    "name": "SendUln302"
+   },
+   "LZ_recv_config_eth_to_monad": {
+    "confirmations": 15,
+    "requiredDVNCount": 4,
+    "optionalDVNCount": 0,
+    "requiredDVNs": [
+     "0x282b3386571f7f794450d5789911a9804fa346b4",
+     "0x2c7185f5b0976397d9eb5c19d639d4005e6708f0",
+     "0xdcdd4628f858b45260c31d6ad076bd2c3d3c2f73",
+     "0xdd107f9b5209670840f9cd58e241f460651c16c4"
+    ]
+   }
+  }
+ },
+ "backing_next_hop": {
+  "note": "USDC swept to admin EOA 0x086e... then fanned out. 0x086e is a shared protocol hot wallet (totals exceed Agua's own sweeps).",
+  "top_destinations": [
+   {
+    "to": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+    "usdc": 31863022.57,
+    "type": "EOA",
+    "label": "UNKNOWN EOA (treasury/CEX/trading?)"
+   },
+   {
+    "to": "0x4fe93ebc4ce6ae4f81601cc7ce7139023919e003",
+    "usdc": 20021015.25,
+    "type": "contract",
+    "label": "EnsoShortcuts"
+   },
+   {
+    "to": "0x4a6c312ec70e8747a587ee860a0353cd42be0ae0",
+    "usdc": 6952953.19,
+    "type": "contract",
+    "label": "Morpho EthereumGeneralAdapter1"
+   },
+   {
+    "to": "0x134ccaaa4f1e4552ec8aecb9e4a2360ddcf8df76",
+    "usdc": 5221658.99,
+    "type": "contract",
+    "label": "Maple/Syrup SyrupRouter"
+   },
+   {
+    "to": "0xfd78ee919681417d192449715b2594ab58f5d002",
+    "usdc": 2030514.76,
+    "type": "contract",
+    "label": "TokenMinterV2 (CCTP)"
+   },
+   {
+    "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+    "usdc": 110200.0,
+    "type": "contract",
+    "label": "CoW GPv2Settlement"
+   },
+   {
+    "to": "0x6a000f20005980200259b80c5102003040001068",
+    "usdc": 103001.0,
+    "type": "contract",
+    "label": "Paraswap AugustusV6"
+   }
+  ]
+ },
+ "siblings_same_deployer": {
+  "deployer": "0xf23d535a88ebf8faf018b64cdeb1d27c8414dc69",
+  "note": "Deployed by the SAME owner/deployer EOA. NOT live dependencies/authorities of the Agua vault (no role/approval/peer link), but share admin keys and the 0x086e treasury. Provided as related-protocol leads.",
+  "contracts": [
+   {
+    "addr": "0xf3fce677743350629dd1ec0820fbe6f72c5871c3",
+    "name": "Rebalance"
+   },
+   {
+    "addr": "0x95326f35e6fdc87956c1d0445e03f6ec5811cfe7",
+    "name": "Rebalance",
+    "note": "transiently mis-set as Agua EID-30390 peer at deploy, replaced 6 blocks later; no live edge"
+   },
+   {
+    "addr": "0xd3fd63209fa2d55b07a0f6db36c2f43900be3094",
+    "name": "Savingcoin"
+   },
+   {
+    "addr": "0xb95289df7857b27509151a10612ada745c9934ed",
+    "name": "VaultSharesOracle"
+   },
+   {
+    "addr": "0xeae91b4c84e1edfa5d78dcae40962c7655a549b9",
+    "name": "PSM"
+   },
+   {
+    "addr": "0x813b0857e016b7ae5fb57f464dfad8ee7b74232e",
+    "name": "PSM"
+   },
+   {
+    "addr": "0x6ba949c39c2ef9748c8e3eac58f7099f0543c19f",
+    "name": "RollingBond",
+    "note": "referenced in OpportunityOVault comments (shared rate math)"
+   },
+   {
+    "addr": "0xfd36896c28f168bff79c9e7d57307e4a2645da4f",
+    "name": "RollingBond"
+   },
+   {
+    "addr": "0xe7b9d18af42b80bba370dfdd9c4d7b6f0b820cef",
+    "name": "MockUSD",
+    "note": "test token on mainnet"
+   },
+   {
+    "addr": "0x331ae83c9ef83f1a2e408eedca49a68bb1ec5954",
+    "name": "MockUSD",
+    "note": "test token on mainnet"
+   },
+   {
+    "addr": "0x2adf038b67a8a29cda82f0eceb1ff0dba704b98d",
+    "name": "AssetAdapter"
+   },
+   {
+    "addr": "0xb82749f316cb9c06f38587abecf3eb1bc842cc93",
+    "name": "AssetAdapter"
+   },
+   {
+    "addr": "0xc5dea68cce26c014bec516cda70c107c534a73c4",
+    "name": "AssetAdapter"
+   },
+   {
+    "addr": "0x86ac8e29be5ad83c611fe054df20970d3b4f9be0",
+    "name": "AssetAdapter"
+   },
+   {
+    "addr": "0xa100a910a30b745064d7174863b730ad6d92fe64",
+    "name": "AssetAdapter"
+   },
+   {
+    "addr": "0xa296f074cd80e86731a2b12c132ebea155a42203",
+    "name": "MorphoUnderlyingAdapter"
+   },
+   {
+    "addr": "0xb595ba80d38b8e4c9894a6734a1b9a7b198870a2",
+    "name": "MorphoUnderlyingAdapter"
+   },
+   {
+    "addr": "0x14e31c26e099a0a7489237345f9a469eddbec0f8",
+    "name": "(unverified)"
+   }
+  ]
+ }
+}
